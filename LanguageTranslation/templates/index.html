@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>English ➡ Telugu Translator</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      color: white;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 32px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      resize: none;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #2575fc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #f1f1f1;
+      transform: scale(1.05);
+    }
+
+    .result-box {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      font-size: 18px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌐 English ➡ Telugu Translator</h1>
+    <textarea id="inputText" rows="5" placeholder="Type your English sentence here..."></textarea>
+    <br />
+    <button onclick="translateText()">Translate</button>
+    <div class="result-box" id="result">Your Telugu translation will appear here...</div>
+  </div>
+
+  <script>
+    async function translateText() {
+      const text = document.getElementById('inputText').value.trim();
+      const resultBox = document.getElementById('result');
+
+      if (!text) {
+        resultBox.textContent = "Please enter some text first.";
+        return;
+      }
+
+      resultBox.textContent = "Translating...";
+
+      try {
+        const response = await fetch('http://127.0.0.1:5000/translate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ text })
+        });
+
+        const data = await response.json();
+        resultBox.textContent = data.translated || data.error || "No translation received.";
+      } catch (err) {
+        resultBox.textContent = "Error connecting to server.";
+      }
+    }
+  </script>
+</body>
+</html>
